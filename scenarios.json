@@ -1,0 +1,350 @@
+[
+{
+    "model": "polls.question",
+    "pk": 2,
+    "fields": {
+        "title": "First Impressions",
+        "question_text": "It’s your first day of classes and you sit next to a girl in your Platforms in Computing class. What do you do?",
+        "order": 1
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 3,
+    "fields": {
+        "title": "The Club Fair",
+        "question_text": "You walk through the Villanova Club Fair and are approached by several students trying to convince you to join their clubs. What do you do?",
+        "order": 2
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 4,
+    "fields": {
+        "title": "Thanks Mom!",
+        "question_text": "Your mom sends you a motivational text and some money for your first week of school this semester!",
+        "order": 3
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 5,
+    "fields": {
+        "title": "The 8:30AM Class",
+        "question_text": "Your alarm goes off for your 8:30 AM class. You stayed up until 2 AM last night, and your bed has never felt more comfortable.",
+        "order": 4
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 6,
+    "fields": {
+        "title": "The Textbook Scam",
+        "question_text": "Your Chemistry professor requires a $150 textbook because your $100,000 tuition wasn’t enough. What do you do?",
+        "order": 5
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 7,
+    "fields": {
+        "title": "Villanova Basketball",
+        "question_text": "Your friends have an extra ticket to a big Villanova basketball game, but you have an assignment due tonight. What do you do?",
+        "order": 6
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 8,
+    "fields": {
+        "title": "Hi Judy!",
+        "question_text": "Judy pays your Platforms in Computing class a visit! You give her pets and she falls asleep in the front of the classroom",
+        "order": 7
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 9,
+    "fields": {
+        "title": "The Campus Job",
+        "question_text": "You’re offered a part-time at Holy Grounds, but you’re already struggling to manage your schedule. What do you do?",
+        "order": 8
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 10,
+    "fields": {
+        "title": "Father Peter???",
+        "question_text": "Father Peter flies by you in a golf cart and almost hits you. Your money goes flying out of your pockets as you dodge him.",
+        "order": 9
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 11,
+    "fields": {
+        "title": "Midterm Madness",
+        "question_text": "You have a midterm tomorrow that you completely forgot about. What do you do?",
+        "order": 10
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 12,
+    "fields": {
+        "title": "Thursday Night Out",
+        "question_text": "Your friends are heading out to a party, but you have a Friday morning class. What do you do?",
+        "order": 11
+    }
+},
+{
+    "model": "polls.question",
+    "pk": 13,
+    "fields": {
+        "title": "Villanova Pope!",
+        "question_text": "Pope Leo visits campus!! You get to take a picture with him and immediately make it your profile picture.",
+        "order": 12
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 3,
+    "fields": {
+        "question": 2,
+        "choice_text": "Introduce yourself",
+        "gpa": "0.05",
+        "sleep": 0,
+        "money": 0,
+        "happiness": 10
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 4,
+    "fields": {
+        "question": 2,
+        "choice_text": "Show off your coding knowledge.",
+        "gpa": "0.00",
+        "sleep": 0,
+        "money": 0,
+        "happiness": -10
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 5,
+    "fields": {
+        "question": 3,
+        "choice_text": "Sign up for every club that looks interesting.",
+        "gpa": "-0.05",
+        "sleep": -15,
+        "money": 0,
+        "happiness": 20
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 6,
+    "fields": {
+        "question": 3,
+        "choice_text": "Collect free merch and leave",
+        "gpa": "0.00",
+        "sleep": 0,
+        "money": 0,
+        "happiness": 5
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 7,
+    "fields": {
+        "question": 5,
+        "choice_text": "Get up and go to class",
+        "gpa": "0.05",
+        "sleep": -10,
+        "money": 0,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 8,
+    "fields": {
+        "question": 5,
+        "choice_text": "Skip class and sleep in",
+        "gpa": "-0.05",
+        "sleep": 15,
+        "money": 0,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 9,
+    "fields": {
+        "question": 6,
+        "choice_text": "Buy the textbook",
+        "gpa": "0.10",
+        "sleep": 0,
+        "money": -150,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 10,
+    "fields": {
+        "question": 6,
+        "choice_text": "Risk going without it",
+        "gpa": "-0.15",
+        "sleep": 0,
+        "money": 0,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 11,
+    "fields": {
+        "question": 4,
+        "choice_text": "Awesome!",
+        "gpa": "0.00",
+        "sleep": 0,
+        "money": 50,
+        "happiness": 10
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 12,
+    "fields": {
+        "question": 7,
+        "choice_text": "Go to the game",
+        "gpa": "-0.10",
+        "sleep": 0,
+        "money": 0,
+        "happiness": 25
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 13,
+    "fields": {
+        "question": 7,
+        "choice_text": "Stay home and finish the assignment",
+        "gpa": "0.10",
+        "sleep": 0,
+        "money": 0,
+        "happiness": -15
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 14,
+    "fields": {
+        "question": 8,
+        "choice_text": "YAY JUDY",
+        "gpa": "0.00",
+        "sleep": 0,
+        "money": 0,
+        "happiness": 25
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 15,
+    "fields": {
+        "question": 9,
+        "choice_text": "Accept the job",
+        "gpa": "-0.05",
+        "sleep": -10,
+        "money": 100,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 16,
+    "fields": {
+        "question": 9,
+        "choice_text": "Decline the offer",
+        "gpa": "0.05",
+        "sleep": 10,
+        "money": 0,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 17,
+    "fields": {
+        "question": 10,
+        "choice_text": ":(",
+        "gpa": "0.00",
+        "sleep": 0,
+        "money": -20,
+        "happiness": -15
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 18,
+    "fields": {
+        "question": 11,
+        "choice_text": "Pull an all-nighter in the new library",
+        "gpa": "0.15",
+        "sleep": -30,
+        "money": 0,
+        "happiness": -10
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 19,
+    "fields": {
+        "question": 11,
+        "choice_text": "Wing it and get a good night's sleep",
+        "gpa": "-0.15",
+        "sleep": 15,
+        "money": 0,
+        "happiness": 0
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 20,
+    "fields": {
+        "question": 12,
+        "choice_text": "Go out with your friends",
+        "gpa": "0.00",
+        "sleep": -25,
+        "money": -30,
+        "happiness": 20
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 21,
+    "fields": {
+        "question": 12,
+        "choice_text": "Stay in and study",
+        "gpa": "0.05",
+        "sleep": 10,
+        "money": 0,
+        "happiness": -20
+    }
+},
+{
+    "model": "polls.choice",
+    "pk": 22,
+    "fields": {
+        "question": 13,
+        "choice_text": ":D",
+        "gpa": "0.00",
+        "sleep": 0,
+        "money": 0,
+        "happiness": 15
+    }
+}
+]
