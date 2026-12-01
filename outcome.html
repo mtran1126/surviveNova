@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>surviveNova Outcome</title>
+ <link rel="stylesheet" href="{% static 'css/style.css' %}">
+ </head>
+ <body>
+ <h1>Your Villanova Semester Results!!</h1>
+ <p>
+  Your final GPA is {{gpa}}
+ </p>
+ <p>
+  Your final sleep score is {{sleep}}
+ </p>
+ <p>
+  You have ${{money}}
+ </p>
+ <p>
+ Your happiness level is {{happiness}}
+ </p>
+
+
+{% if gpa >= 3.8 and sleep >= 80 and money >= 80 and happiness >= 80 %}
+    <h2>The Perfect Wildcat</h2>
+{% elif gpa >= 3.75 and happiness < 25 %}
+    <h2>At What Cost? </h2>
+{% elif gpa < 2.0 and happiness >= 80 %}
+    <h2>Majoring in Partying</h2>
+{% elif gpa > 3.75 %}
+    <h2>Academic Weapon</h2>
+{% elif happiness >= 90 %}
+    <h2>Campus Celebrity</h2>
+{% elif sleep < 15 %}
+    <h2>Walking Zombie</h2>
+{% elif money <=0 %}
+    <h2>Broke College Student</h2>
+{% else %}
+    <h2>An Average Student at Villanova</h2>
+{% endif %}
+
+
+
+ </body>
+</html>
