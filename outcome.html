@@ -25,20 +25,28 @@
 
 {% if gpa >= 3.8 and sleep >= 80 and money >= 80 and happiness >= 80 %}
     <h2>The Perfect Wildcat</h2>
+    <p>Congrats! You are a well-rounded student!</p>
 {% elif gpa >= 3.75 and happiness < 25 %}
     <h2>At What Cost? </h2>
+    <p>You have a great GPA, but you have a low happiness score. Was it worth it?</p>
 {% elif gpa < 2.0 and happiness >= 80 %}
     <h2>Majoring in Partying</h2>
+    <p>Lets focus more on that GPA!</p>
 {% elif gpa > 3.75 %}
     <h2>Academic Weapon</h2>
+    <p>You are a great student!</p>
 {% elif happiness >= 90 %}
     <h2>Campus Celebrity</h2>
+    <p>Popular amongst your peers!</p>
 {% elif sleep < 15 %}
     <h2>Walking Zombie</h2>
+    <p>Let's prioritize your sleep!</p>
 {% elif money <=0 %}
     <h2>Broke College Student</h2>
+    <p>Lets work on our budget moving forward!</p>
 {% else %}
     <h2>An Average Student at Villanova</h2>
+    <p>You are a good, well-rounded student!</p>
 {% endif %}
 
 
