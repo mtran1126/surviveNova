@@ -1,9 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse, HttpResponseRedirect
 from django.template import loader
-from .models import Question, Choice
+from .models import Question, Choice, Player
 from django.db.models import F
 from django.urls import reverse
+from django.views import generic
+from decimal import Decimal
 
 def index(request):
     return render(request, "polls/index.html")
@@ -13,9 +15,18 @@ def character(request):
     if request.method == "POST":
         name = request.POST.get("character_name", "").strip()
 
-        if name:
-            request.session["character_name"] = name
-            return redirect("stats")
+        Player.objects.update_or_create(
+            id=1,
+            defaults={
+                "name": name,
+                "gpa": Decimal('4.00'),
+                "sleep": 100,
+                "money": 100,
+                "happiness": 100,
+            }
+        )
+
+        return redirect("polls:stats")
 
     return render(request, "polls/character.html")
 
@@ -26,41 +37,51 @@ def stats(request):
     if not name:
         return redirect("character")
 
+    first_question = Question.objects.order_by("id").first()
+
     return render(request, "polls/stats.html", {
-        "name": name
+        "name": name,
+        "first_question": first_question
     })
 
-def scenarios(request):
-    latest_question_list = Question.objects.order_by("-pub_date")[:5]
-    context = {"latest_question_list": latest_question_list}
-    return render(request, "polls/scenarios.html", context)
-
-def detail(request, question_id):
-    question = get_object_or_404(Question, pk=question_id)
-    return render(request, "polls/detail.html", {"question": question})
+class ScenariosView(generic.DetailView):
+    model = Question
+    template_name = "polls/scenarios.html"
+    context_object_name = "question"
 
 def results(request, question_id):
-    question = get_object_or_404(Question, pk=question_id)
-    return render(request, "polls/results.html", {"question": question})
-    
+    player = Player.objects.get(id=1)
+
+    return render(request, "polls/results.html", {
+        "player": player,
+        "next_question": question_id
+    })
+
 def vote(request, question_id):
     question = get_object_or_404(Question, pk=question_id)
-    try:
-        selected_choice = question.choice_set.get(pk=request.POST["choice"])
-    except (KeyError, Choice.DoesNotExist):
-        # Redisplay the question voting form.
-        return render(
-            request,
-            "polls/detail.html",
-            {
-                "question": question,
-                "error_message": "You didn't select a choice.",
-            },
-        )
+    
+    choice_id = request.POST.get("choice")
+
+    if choice_id is None:
+        return render(request, "polls/scenarios.html", {
+            "question": question,
+            "error_message": "Please select an option."
+        })
+
+    selected_choice = question.choices.get(pk=choice_id)
+
+    player = Player.objects.get(id=1)
+
+    player.gpa += selected_choice.gpa
+    player.sleep += selected_choice.sleep
+    player.money += selected_choice.money
+    player.happiness += selected_choice.happiness
+
+    player.save()
+    
+    next_question = Question.objects.filter(pk=question.id + 1).first()
+
+    if next_question:
+        return redirect("polls:results", question_id=next_question.pk)
     else:
-        selected_choice.votes = F("votes") + 1
-        selected_choice.save()
-        # Always return an HttpResponseRedirect after successfully dealing
-        # with POST data. This prevents data from being posted twice if a
-        # user hits the Back button.
-        return HttpResponseRedirect(reverse("polls:results", args=(question.id,)))
+        return redirect("polls:results")

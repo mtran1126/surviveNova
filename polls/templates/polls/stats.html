@@ -19,7 +19,7 @@
     <p>Money: 100</p>
     <p>Happiness: 100</p>
 
-    <form action="{% url 'scenarios' %}" method="get">
+    <form action="{% url 'polls:scenarios' pk=first_question.pk %}" method="get">
         <button type="submit" id="start-game">
             Start Your Semester!
         </button>

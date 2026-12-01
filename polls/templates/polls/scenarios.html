@@ -1,9 +1,19 @@
-{% if latest_question_list %}
-    <ul>
-    {% for question in latest_question_list %}
-        <li><a href="{% url 'detail' question.id %}">{{ question.question_text }}</a></li>
+<h1>{{ question.title }}</h1>
+
+<p>{{ question.question_text }}</p>
+
+<form action="{% url 'polls:vote' question.id %}" method="post">
+    {% csrf_token %}
+
+    {% for choice in question.choices.all %}
+        <input 
+        type="radio" 
+        name="choice" 
+        value="{{ choice.id }}"
+        required>
+        <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
+        <br>
     {% endfor %}
-    </ul>
-{% else %}
-    <p>No questions are available.</p>
-{% endif %}
+
+    <button type="submit">Continue</button>
+</form>
