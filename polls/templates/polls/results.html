@@ -1,0 +1,86 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Decision - surviveNova</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=26">
+</head>
+
+<body class="result-page">
+
+    <div class="result-container">
+
+        <h1 class="scenario-logo">surviveNova</h1>
+
+        <h2 class="result-title">Your Decision</h2>
+
+        <div class="result-message">
+            {{ outcome_message }}
+        </div>
+
+        <h3 class="decision-heading">Stat Changes</h3>
+
+        <div class="stat-changes">
+
+            {% for change in stat_changes %}
+
+                <div class="stat-change">
+
+                    <span>{{ change.label }}</span>
+
+                    {% if change.positive %}
+                        <span class="positive-change">
+                            {{ change.display }}
+                        </span>
+                    {% else %}
+                        <span class="negative-change">
+                            {{ change.display }}
+                        </span>
+                    {% endif %}
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-changes">
+                    No statistics changed.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% if next_question %}
+
+            <form action="{% url 'polls:scenarios' pk=next_question %}" method="get">
+
+                <button type="submit" class="scenario-continue">
+                    Continue →
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <form action="{% url 'polls:outcomes' %}" method="get">
+
+                <button type="submit" class="scenario-continue">
+                    See Your Semester Results!
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
