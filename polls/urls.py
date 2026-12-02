@@ -10,4 +10,6 @@ urlpatterns = [
     path("scenarios/<int:pk>/", views.ScenariosView.as_view(), name="scenarios"),
     path("results/<int:question_id>/", views.results, name="results"),
     path("<int:question_id>/vote/", views.vote, name="vote"),
+    path("results/final/", views.results, name="final_result"),
+    path("outcomes/", views.outcomes, name="outcomes"),
 ]

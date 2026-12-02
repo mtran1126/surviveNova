@@ -6,25 +6,141 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Your Character - surviveNova</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Fredoka and Nunito fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=22">
 </head>
-<body>
 
-    <h1>Create Your Character!</h1>
+<body class="character-page">
 
-    <p>What should we call you?</p>
+    <div class="character-container">
 
-    <form method="POST" action="{% url 'polls:character' %}">
-        {% csrf_token %}
+        <!-- Page title -->
+        <h1 class="character-title">
+            Create Your Character!
+        </h1>
 
-        <input type="text"
-               name="character_name"
-               placeholder="Enter your name"
-               maxlength="30"
-               required>
+        <!-- Student ID card -->
+        <div class="student-id">
 
-        <button type="submit">Continue</button>
-    </form>
+            <!-- Navy blue ID header -->
+            <div class="id-header">
+
+                <img src="{% static 'css/images/v.png' %}"
+                     alt="Villanova V"
+                     class="id-logo">
+
+                <div class="id-heading">
+
+                    <div>VILLANOVA UNIVERSITY</div>
+
+                    <small>SURVIVENOVA STUDENT ID</small>
+
+                </div>
+
+            </div>
+
+            <!-- Student information -->
+            <div class="id-content">
+
+                <!-- Student illustration -->
+                <div class="id-profile">
+
+                    <img src="{% static 'css/images/student.png' %}"
+                         alt="Student avatar"
+                         class="student-avatar">
+
+                </div>
+
+                <!-- Student ID details -->
+                <div class="id-information">
+
+                    <div class="id-label">
+                        STUDENT NAME
+                    </div>
+
+                    <div class="id-name" id="preview-name">
+                        Your Name
+                    </div>
+
+                    <div class="id-divider"></div>
+
+                    <div class="id-label">
+                        STATUS
+                    </div>
+
+                    <div class="id-value">
+                        Incoming Wildcat
+                    </div>
+
+                    <div class="id-label">
+                        SEMESTER
+                    </div>
+
+                    <div class="id-value">
+                        Fall Semester
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Barcode image -->
+            <img src="{% static 'css/images/barcode.png' %}"
+                 alt="Decorative student ID barcode"
+                 class="id-barcode">
+
+        </div>
+
+        <!-- Character creation form -->
+        <form method="POST"
+              action="{% url 'polls:character' %}"
+              class="character-form">
+
+            {% csrf_token %}
+
+            <label for="character-name">
+                What should we call you?
+            </label>
+
+            <input type="text"
+                   id="character-name"
+                   name="character_name"
+                   placeholder="Enter your name"
+                   maxlength="30"
+                   required>
+
+            <button type="submit" id="continue-character">
+                Continue
+            </button>
+
+        </form>
+
+        <a href="{% url 'polls:index' %}" class="back-home">
+            Back to Home
+        </a>
+
+    </div>
+
+    <!-- Automatically update the student ID name -->
+    <script>
+
+        const nameInput = document.getElementById("character-name");
+
+        const previewName = document.getElementById("preview-name");
+
+        nameInput.addEventListener("input", function () {
+
+            previewName.textContent =
+                nameInput.value.trim() || "Your Name";
+
+        });
+
+    </script>
 
 </body>
 </html>

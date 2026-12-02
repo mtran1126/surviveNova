@@ -6,17 +6,51 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>surviveNova</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=24">
 </head>
-<body>
 
-    <h1>Welcome to surviveNova!!</h1>
+<body class="home-page">
 
-    <form action="{% url 'polls:character' %}" method="get">
-        <button type="submit" id="start-game">
-            Choose Your Character!
-        </button>
-    </form>
- 
+    <div class="home-container">
+
+        <div class="mascot-container">
+
+            <div class="mascot-circle"></div>
+
+            <img src="{% static 'css/images/book.png' %}"
+                 class="decoration books"
+                 alt="Books">
+
+            <img src="{% static 'css/images/coffee.png' %}"
+                 class="decoration coffee"
+                 alt="Coffee">
+
+            <img src="{% static 'css/images/pope.png' %}"
+                 class="pope-mascot"
+                 alt="Go Wildcats!">
+
+        </div>
+
+        <h1 class="game-title">surviveNova</h1>
+
+        <div class="tagline">
+            Can you survive a semester at Villanova?
+        </div>
+
+        <form action="{% url 'polls:character' %}" method="get">
+
+            <button type="submit" id="start-game">
+                Choose Your Character! →
+            </button>
+
+        </form>
+
+    </div>
+
 </body>
 </html>

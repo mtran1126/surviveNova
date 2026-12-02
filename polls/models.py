@@ -1,7 +1,9 @@
+
 import datetime
 from django.db import models
 from django.utils import timezone
 from decimal import Decimal
+
 
 class Question(models.Model):
     title = models.CharField(max_length=200, default="Untitled")
@@ -11,12 +13,13 @@ class Question(models.Model):
     def __str__(self):
         return self.title
 
+
 class Choice(models.Model):
     question = models.ForeignKey(
-        Question, 
+        Question,
         on_delete=models.CASCADE,
         related_name="choices"
-        )
+    )
     choice_text = models.CharField(max_length=200)
 
     gpa = models.DecimalField(max_digits=3, decimal_places=2, default=Decimal('0.00'))

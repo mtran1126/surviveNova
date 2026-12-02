@@ -1,0 +1,15 @@
+<div class="stats-container">
+    {% for metric in metrics %}
+        <div class="stat">
+            <div class="stat-label">
+                <span>{{ metric.label }}</span>
+                <span>{{ metric.display }}</span>
+            </div>
+
+            <progress class="stat-bar"
+                      value="{{ metric.percent }}"
+                      max="100">
+            </progress>
+        </div>
+    {% endfor %}
+</div>

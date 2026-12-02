@@ -1,19 +1,95 @@
-<h1>{{ question.title }}</h1>
 
-<p>{{ question.question_text }}</p>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scenarios - surviveNova</title>
 
-<form action="{% url 'polls:vote' question.id %}" method="post">
-    {% csrf_token %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
-    {% for choice in question.choices.all %}
-        <input 
-        type="radio" 
-        name="choice" 
-        value="{{ choice.id }}"
-        required>
-        <label for="choice{{ forloop.counter }}">{{ choice.choice_text }}</label>
-        <br>
-    {% endfor %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=22">
+</head>
 
-    <button type="submit">Continue</button>
-</form>
+<body class="scenario-page">
+
+    <div class="scenario-container">
+
+        <h1 class="scenario-logo">surviveNova</h1>
+
+        <div class="scenario-stats">
+
+            {% for metric in metrics %}
+                <div class="stat">
+
+                    <div class="stat-label">
+                        <span>{{ metric.label }}</span>
+                        <span>{{ metric.display }}</span>
+                    </div>
+
+                    <progress class="stat-bar"
+                              value="{{ metric.percent }}"
+                              max="100">
+                    </progress>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="scenario-number">
+            SCENARIO {{ question.order }}
+        </div>
+
+        <h2 class="scenario-title">
+            {{ question.title }}
+        </h2>
+
+        <div class="scenario-description">
+            {{ question.question_text }}
+        </div>
+
+        <h3 class="decision-heading">
+            Make your decision!
+        </h3>
+
+        {% if error_message %}
+            <div class="scenario-error">
+                {{ error_message }}
+            </div>
+        {% endif %}
+
+        <form action="{% url 'polls:vote' question.id %}"
+              method="post"
+              class="scenario-form">
+
+            {% csrf_token %}
+
+            {% for choice in question.choices.all %}
+
+                <label class="choice-card">
+
+                    <input type="radio"
+                           name="choice"
+                           value="{{ choice.id }}"
+                           required>
+
+                    <span>{{ choice.choice_text }}</span>
+
+                </label>
+
+            {% endfor %}
+
+            <button type="submit" class="scenario-continue">
+                Continue
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
